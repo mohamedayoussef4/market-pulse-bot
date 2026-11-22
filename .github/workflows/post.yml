@@ -25,7 +25,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          ALWAYS_POST: "1"
+          SCAN_TOP: "25"
       - name: Save track record
         run: |
           if [ -f trades.json ] && [ -n "$(git status --porcelain trades.json)" ]; then
