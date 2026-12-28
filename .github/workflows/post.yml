@@ -1,15 +1,19 @@
 name: post-analysis
 
+# Public repository: this workflow deliberately has NO pull_request and NO
+# pull_request_target trigger. A fork PR must never be able to reach the
+# secrets. Only the schedule and a manual run by someone with write access
+# can start it.
 on:
   schedule:
     - cron: "0 */4 * * *"   # every 4 hours (UTC)
   workflow_dispatch:         # manual run button
 
 permissions:
-  contents: write            # needed to save trades.json (the track record)
+  contents: write            # the only permission needed: save trades.json (the log)
 
 concurrency:
-  group: post-analysis       # never run two copies at once (would corrupt the record)
+  group: post-analysis       # never run two copies at once (would corrupt the log)
   cancel-in-progress: false
 
 jobs:
@@ -23,16 +27,23 @@ jobs:
           python-version: "3.12"
       - run: python bot.py
         env:
+          # Secrets only. On a public repo the workflow log is public too,
+          # so nothing here is ever echoed and bot.py scrubs the token from
+          # any error it prints.
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SCAN_TOP: "25"
-      - name: Save track record
+          SERIES_TOP: "10"
+          MAX_POSTS: "3"
+          # Execution stays off. Turning this on does nothing until a broker
+          # adapter is implemented in place_order(); keys go in Secrets only.
+          EXECUTION_ENABLED: "0"
+      - name: Save the log
         run: |
           if [ -f trades.json ] && [ -n "$(git status --porcelain trades.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add trades.json
-            git commit -m "Update track record"
+            git commit -m "Update signal log"
             git push
           fi
-          
