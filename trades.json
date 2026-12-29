@@ -1,16 +1,6 @@
 {
  "open": [
   {
-   "id": "canton-network",
-   "sym": "CC",
-   "entry": 0.08774865765018743,
-   "stop": 0.08245041883043308,
-   "opened_at": 1798241980000,
-   "target": 0.1089416129292048,
-   "risk": 0.0052982388197543445,
-   "outcome": null
-  },
-  {
    "id": "leo-token",
    "sym": "LEO",
    "entry": 8.902258248188565,
@@ -1255,6 +1245,20 @@
    "outcome": "stop",
    "closed_at": 1798430400000,
    "close_price": 48900.69191816884,
+   "r": -1.0,
+   "r_known": true
+  },
+  {
+   "id": "canton-network",
+   "sym": "CC",
+   "entry": 0.08774865765018743,
+   "stop": 0.08245041883043308,
+   "opened_at": 1798241980000,
+   "target": 0.1089416129292048,
+   "risk": 0.0052982388197543445,
+   "outcome": "stop",
+   "closed_at": 1798488000000,
+   "close_price": 0.08245041883043308,
    "r": -1.0,
    "r_known": true
   }
